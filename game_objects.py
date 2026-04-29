@@ -466,8 +466,9 @@ class GameState:
     def start_execution(self):
         if not self.instructions:
             return False
+        if self.current_instruction_index == len(self.instructions) - 1 and self.current_instruction_index != -1:
+            return False
         self.state = GAME_STATE_RUNNING
-        self.current_instruction_index = -1
         return True
     
     def execute_next(self) -> Tuple[bool, str]:
