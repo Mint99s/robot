@@ -123,28 +123,28 @@ class Game:
         
         buttons = []
         x = GRID_WIDTH * TILE_SIZE + 10
-        y = 50
+        y = 105
         
         for i, instr in enumerate(instructions):
             col = i % 2
             row = i // 2
             btn_x = x + col * 140
-            btn_y = y + row * 35
-            buttons.append(InstructionButton(btn_x, btn_y, 130, 30, instr))
+            btn_y = y + row * 32
+            buttons.append(InstructionButton(btn_x, btn_y, 130, 28, instr))
         
         return buttons
     
     def create_control_buttons(self) -> List[ButtonUI]:
         x = GRID_WIDTH * TILE_SIZE + 10
-        y = 250
+        y = 245
         
         buttons = [
-            ButtonUI(x, y, 130, 35, "执行程序", GREEN, (150, 255, 150)),
-            ButtonUI(x + 140, y, 130, 35, "暂停执行", YELLOW, (255, 255, 150)),
-            ButtonUI(x, y + 45, 130, 35, "撤销一步", ORANGE, (255, 200, 100)),
-            ButtonUI(x + 140, y + 45, 130, 35, "重置关卡", RED, (255, 150, 150)),
-            ButtonUI(x, y + 90, 270, 35, "选择关卡", BLUE, (100, 200, 255)),
-            ButtonUI(x, y + 135, 270, 35, "清空指令", GRAY, LIGHT_GRAY),
+            ButtonUI(x, y, 130, 32, "执行程序", GREEN, (150, 255, 150)),
+            ButtonUI(x + 140, y, 130, 32, "暂停执行", YELLOW, (255, 255, 150)),
+            ButtonUI(x, y + 38, 130, 32, "撤销一步", ORANGE, (255, 200, 100)),
+            ButtonUI(x + 140, y + 38, 130, 32, "重置关卡", RED, (255, 150, 150)),
+            ButtonUI(x, y + 76, 270, 32, "选择关卡", BLUE, (100, 200, 255)),
+            ButtonUI(x, y + 114, 270, 32, "清空指令", GRAY, LIGHT_GRAY),
         ]
         
         return buttons
@@ -236,9 +236,9 @@ class Game:
     
     def get_instruction_queue_rect(self) -> pygame.Rect:
         x = GRID_WIDTH * TILE_SIZE + 10
-        y = 400
+        y = 435
         width = 280
-        height = 300
+        height = 217
         return pygame.Rect(x, y, width, height)
     
     def handle_control_button(self, index: int):
@@ -391,11 +391,14 @@ class Game:
         for btn in self.instruction_buttons:
             btn.draw(self.screen)
         
+        for btn in self.control_buttons:
+            btn.draw(self.screen)
+        
         queue_label = FONT_MEDIUM.render("指令队列:", True, WHITE)
-        self.screen.blit(queue_label, (GRID_WIDTH * TILE_SIZE + 10, 380))
+        self.screen.blit(queue_label, (GRID_WIDTH * TILE_SIZE + 10, 410))
         
         hint_text = FONT_SMALL.render("（右键/CTRL+左键删除）", True, LIGHT_GRAY)
-        self.screen.blit(hint_text, (GRID_WIDTH * TILE_SIZE + 120, 383))
+        self.screen.blit(hint_text, (GRID_WIDTH * TILE_SIZE + 120, 413))
         
         queue_rect = self.get_instruction_queue_rect()
         pygame.draw.rect(self.screen, BLACK, queue_rect, 2)
@@ -422,9 +425,6 @@ class Game:
                 text_color = WHITE if max(bg_color) < 150 else BLACK
                 text_surface = FONT_SMALL.render(text, True, text_color)
                 self.screen.blit(text_surface, (queue_rect.x + 8, item_y + 5))
-        
-        for btn in self.control_buttons:
-            btn.draw(self.screen)
         
         self.draw_status_bar()
         self.draw_game_state_overlay()

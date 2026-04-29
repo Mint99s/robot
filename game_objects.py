@@ -363,6 +363,9 @@ class GameState:
                     box.y += dy
                     break
             
+            self.robot.x += dx
+            self.robot.y += dy
+            
         elif instruction == INSTRUCTION_WAIT:
             pass
             
@@ -473,8 +476,8 @@ class GameState:
                 self.state = GAME_STATE_WIN
                 return False, ""
             else:
-                self.state = GAME_STATE_LOSE
-                return False, "执行完毕但未完成目标！"
+                self.state = GAME_STATE_EDIT
+                return False, ""
         
         self.current_instruction_index += 1
         instruction = self.instructions[self.current_instruction_index]
